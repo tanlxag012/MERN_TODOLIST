@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./mern-todo
+    container_name: todo-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./mern-todo/.env   # 👈 đúng syntax
+
+  frontend:
+    build: ./vite
+    container_name: todo-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+  mongo:
+    image: mongo
+    container_name: mongo-db
+    ports:
+      - "27017:27017"

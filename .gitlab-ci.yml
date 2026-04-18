@@ -1,0 +1,15 @@
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  script:
+    - docker build -t todo-backend ./mern-todo
+    - docker build -t todo-frontend ./vite/my-todo
+
+deploy:
+  stage: deploy
+  script:
+    - docker-compose down
+    - docker-compose up -d --build
